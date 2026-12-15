@@ -7,14 +7,28 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace Tic_Tac_Toe_Game
 {
     public partial class Form1 : Form
     {
+        private readonly Image imageX;
+        private readonly Image imageO;
+        private readonly Image imageQuestion;
+
         public Form1()
         {
             InitializeComponent();
+            imageX = LoadBoardImage("X.png");
+            imageO = LoadBoardImage("O.png");
+            imageQuestion = LoadBoardImage("question-mark-96.png");
+        }
+
+        private static Image LoadBoardImage(string fileName)
+        {
+            string imagePath = Path.Combine(AppContext.BaseDirectory, "Resources", fileName);
+            return Image.FromFile(imagePath);
         }
         stGameStatus GameStatus;
         enPlayer PlayerTurn = enPlayer.Player1;//نبدأ بدور اللاعب الاول وهو اليوزر
@@ -248,7 +262,8 @@ namespace Tic_Tac_Toe_Game
         }
         private void RestButton(Button btn)
         {
-            btn.Text = "?";
+            btn.Image = imageQuestion;
+            btn.Text = string.Empty;
             btn.Tag = "?";
             btn.BackColor = Color.Transparent;
 
