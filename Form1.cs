@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Tic_Tac_Toe_Game.Properties;
 
 namespace Tic_Tac_Toe_Game
 {
@@ -161,7 +160,7 @@ namespace Tic_Tac_Toe_Game
                 switch (PlayerTurn)
                 {
                     case enPlayer.Player1:
-                        btn.Image = Resources.X;                  
+                        btn.Text = "X";                  
                         btn.Tag = "X";
                         //player 1 chose a button and changed it to " X "  
                         GameStatus.PlayCount++;
@@ -171,7 +170,7 @@ namespace Tic_Tac_Toe_Game
                         break;
 
                     case enPlayer.Player2:
-                        btn.Image = Resources.O;
+                        btn.Text = "O";
                         PlayerTurn = enPlayer.Player1;
                         lblTurn.Text = "Player 1";
                         GameStatus.PlayCount++;
@@ -239,11 +238,17 @@ namespace Tic_Tac_Toe_Game
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            foreach (Button button in new[] { button1, button2, button3, button4, button5, button6, button7, button8, button9 })
+            {
+                button.Font = new Font("Segoe UI", 28F, FontStyle.Bold);
+                button.ForeColor = Color.White;
+            }
 
+            RestartGame();
         }
         private void RestButton(Button btn)
         {
-            btn.Image = Resources.question_mark_96;
+            btn.Text = "?";
             btn.Tag = "?";
             btn.BackColor = Color.Transparent;
 
